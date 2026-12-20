@@ -3,7 +3,6 @@ package com.nimbleways.springboilerplate.processors.impl;
 import com.nimbleways.springboilerplate.entities.Product;
 import com.nimbleways.springboilerplate.enumeration.ProductType;
 import com.nimbleways.springboilerplate.processors.ProductProcessor;
-import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.services.implementations.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
