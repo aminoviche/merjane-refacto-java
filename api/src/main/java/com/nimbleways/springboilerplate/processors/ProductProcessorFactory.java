@@ -15,13 +15,13 @@ public class ProductProcessorFactory {
     private final Map<String, ProductProcessor> processors;
 
     public ProductProcessorFactory(List<ProductProcessor> processors) {
-
         this.processors = processors.stream()
                 .collect(Collectors.toMap(
-                        ProductProcessor::getType,
+                        processor -> processor.getType().name(),
                         Function.identity()
                 ));
     }
+
 
     public Optional<ProductProcessor> getProcessor(String type) {
         Objects.requireNonNull(type);

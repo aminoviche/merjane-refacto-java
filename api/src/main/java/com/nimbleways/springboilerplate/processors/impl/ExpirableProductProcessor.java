@@ -1,6 +1,7 @@
 package com.nimbleways.springboilerplate.processors.impl;
 
 import com.nimbleways.springboilerplate.entities.Product;
+import com.nimbleways.springboilerplate.enumeration.ProductType;
 import com.nimbleways.springboilerplate.processors.ProductProcessor;
 import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.services.implementations.ProductService;
@@ -12,27 +13,30 @@ import java.time.LocalDate;
 
 @Component
 @RequiredArgsConstructor
-public class ExpirableProductProcessor  implements ProductProcessor {
-
+public class ExpirableProductProcessor implements ProductProcessor {
 
     private final ProductService productService;
 
-    @Autowired
-    private ProductRepository pr;
-
     @Override
-    public String getType() {
-        return "EXPIRABLE";
+    public ProductType getType() {
+        return ProductType.EXPIRABLE;
     }
 
     @Override
-    public void process(Product p) {
+    public void process(Product product) {
 
-        if (p.getAvailable() > 0 && p.getExpiryDate().isAfter(LocalDate.now())) {
-            p.setAvailable(p.getAvailable() - 1);
-            pr.save(p);
-        } else {
-            productService.handleExpiredProduct(p);
+        if (product.getAvailable() > 0 && !isExpired(product)) {
+            productService.decreaseStock(product);
+            return;
         }
+
+        productService.notifyExpiration(product);
+        productService.resetStock(product);
     }
+
+    private boolean isExpired(Product product) {
+        return !product.getExpiryDate().isAfter(LocalDate.now());
+    }
+
+
 }
